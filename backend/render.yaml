@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: zeex-backend
+    runtime: python
+    buildCommand: "apt-get install -y tesseract-ocr libglib2.0-0 && pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: ASSEMBLYAI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false          # set to your Vercel URL, e.g. https://zeex.vercel.app
